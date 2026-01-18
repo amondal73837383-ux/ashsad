@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ashsad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      background: #333;
+      color: #fff;
+      padding: 15px;
+      margin: 0;
+    }
+    .container {
+      margin-top: 30px;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      width: 250px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #333;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+    #uploadSection {
+      display: none;
+      margin-top: 20px;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 300px;
+      border: 2px solid #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to ashsad</h1>
+
+  <!-- Login Section -->
+  <div class="container" id="loginSection">
+    <h2>Sign In</h2>
+    <input type="text" id="name" placeholder="Enter your name"><br>
+    <input type="email" id="email" placeholder="Enter your email"><br>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Upload Section -->
+  <div class="container" id="uploadSection">
+    <h2 id="welcomeMsg"></h2>
+    <p>Upload your photo:</p>
+    <input type="file" id="photoInput" accept="image/*"><br>
+    <button onclick="uploadPhoto()">Upload</button>
+    <div id="photoPreview"></div>
+  </div>
+
+  <script>
+    function login() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+
+      if (name && email) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("uploadSection").style.display = "block";
+        document.getElementById("welcomeMsg").innerText = "Hello, " + name + "!";
+      } else {
+        alert("Please enter both name and email.");
+      }
+    }
+
+    function uploadPhoto() {
+      const fileInput = document.getElementById("photoInput");
+      const photoPreview = document.getElementById("photoPreview");
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          photoPreview.innerHTML = "<img src='" + e.target.result + "' alt='Uploaded Photo'>";
+        }
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        alert("Please select a photo to upload.");
+      }
+    }
+  </script>
+</body>
+</html>
